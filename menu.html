@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - అమ్మ చేతి వంట</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title menu-title">Food Menu</h1>
+            <p class="subtitle">Choose your favorite dish</p>
+        </header>
+        
+        <div class="menu-grid">
+            <div class="menu-item" onclick="selectDish('idly')">
+                <div class="menu-image">
+                    <img src="https://cdn.pixabay.com/photo/2017/06/16/11/38/idli-2408133_960_720.jpg" alt="Idly">
+                </div>
+                <div class="menu-content">
+                    <h3>Soft Idly</h3>
+                    <p>Steamed rice cakes</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('dosa')">
+                <div class="menu-image">
+                    <img src="dosa..jfif" alt="Dosa">
+                </div>
+                <div class="menu-content">
+                    <h3>Crispy Dosa</h3>
+                    <p>Golden rice crepe</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('biryani')">
+                <div class="menu-image">
+                    <img src="pulav.jfif" alt="Biryani">
+                </div>
+                <div class="menu-content">
+                    <h3>Hyderabadi Biryani</h3>
+                    <p>Aromatic rice dish</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('sambar')">
+                <div class="menu-image">
+                    <img src="https://cdn.pixabay.com/photo/2017/12/10/14/47/piza-3010062_960_720.jpg" alt="Sambar">
+                </div>
+                <div class="menu-content">
+                    <h3>Traditional Sambar</h3>
+                    <p>Lentil curry</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('sweets')">
+                <div class="menu-image">
+                    <img src="sweet..jfif" alt="Sweets">
+                </div>
+                <div class="menu-content">
+                    <h3>Traditional Sweets</h3>
+                    <p>Homemade delicacies</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('vada')">
+                <div class="menu-image">
+                    <img src="vada..jfif" alt="Crispy Vada with Chutneys">
+                </div>
+                <div class="menu-content">
+                    <h3>Crispy Vada</h3>
+                    <p>Deep-fried lentil donuts with chutneys</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+
+            <div class="menu-item" onclick="selectDish('rasam')">
+                <div class="menu-image">
+                    <img src="https://cdn.pixabay.com/photo/2017/09/16/19/21/salad-2756467_960_720.jpg" alt="Rasam">
+                </div>
+                <div class="menu-content">
+                    <h3>Tangy Rasam</h3>
+                    <p>Spiced tomato soup</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="selectDish('pulao')">
+                <div class="menu-image">
+                    <img src="pulav.jfif" alt="Pulao">
+                </div>
+                <div class="menu-content">
+                    <h3>Vegetable Pulao</h3>
+                    <p>Fragrant rice with vegetables</p>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-section">
+            <button class="back-button" onclick="goBack()">
+                <span>← Back to Home</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="bg-pattern"></div>
+    <div class="floating-spices">
+        <div class="spice spice-1">🌶️</div>
+        <div class="spice spice-2">🧄</div>
+        <div class="spice spice-3">🌿</div>
+        <div class="spice spice-4">⭐</div>
+    </div>
+
+    <script>
+        function selectDish(dishName) {
+            // Add transition effect
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = `ingredients.html?dish=${dishName}`;
+            }, 300);
+        }
+
+        function goBack() {
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 300);
+        }
+        
+        // Add stagger animation to menu items
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

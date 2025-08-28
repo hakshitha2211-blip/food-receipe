@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Process - అమ్మ చేతి వంట</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="dish-title" id="processTitle">Cooking Process</h1>
+        </header>
+        
+        <div class="process-container">
+            <!-- Recipe Image Display -->
+            <div class="recipe-image-showcase">
+                <div class="recipe-image-frame">
+                    <img id="recipeImage" src="" alt="Recipe Image" class="recipe-display-image">
+                    <div class="image-glow"></div>
+                </div>
+            </div>
+            
+            <div class="process-card">
+                <div class="process-header">
+                    <div class="dish-icon" id="processIcon">👨‍🍳</div>
+                    <h2>Step-by-Step Instructions</h2>
+                </div>
+                <div class="steps-list" id="stepsList">
+                    <!-- Steps will be populated by JavaScript -->
+                </div>
+                <div class="cooking-tips">
+                    <h3>💡 Cooking Tips</h3>
+                    <div id="tipsList">
+                        <!-- Tips will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-button process-btn" onclick="goToComplete()">
+                <span class="btn-text">Recipe Complete!</span>
+                <span class="btn-icon">🎉</span>
+            </button>
+            
+            <button class="nav-button home-btn" onclick="goToHome()">
+                <span class="btn-text">🏠 Home</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="bg-pattern"></div>
+    <div class="floating-spices">
+        <div class="spice spice-1">🌶️</div>
+        <div class="spice spice-2">🧄</div>
+        <div class="spice spice-3">🌿</div>
+        <div class="spice spice-4">⭐</div>
+    </div>
+
+    <script>
+        // Cooking processes data with images
+        const cookingProcesses = {
+            idly: {
+                name: "Soft Idly",
+                icon: "🥟",
+                image: "https://cdn.pixabay.com/photo/2017/06/16/11/38/idli-2408133_960_720.jpg",
+                steps: [
+                    { step: 1, instruction: "Wash and soak idly rice for 4-5 hours", time: "4-5 hours", icon: "🌾" },
+                    { step: 2, instruction: "Wash and soak urad dal with fenugreek seeds for 4 hours", time: "4 hours", icon: "🫘" },
+                    { step: 3, instruction: "Grind urad dal to a smooth, fluffy batter", time: "15 minutes", icon: "⚡" },
+                    { step: 4, instruction: "Grind rice to a slightly coarse batter", time: "10 minutes", icon: "🌾" },
+                    { step: 5, instruction: "Mix both batters, add salt and ferment overnight", time: "8-12 hours", icon: "🕐" },
+                    { step: 6, instruction: "Grease idly plates and pour batter", time: "5 minutes", icon: "🫒" },
+                    { step: 7, instruction: "Steam for 12-15 minutes until cooked", time: "15 minutes", icon: "💨" },
+                    { step: 8, instruction: "Cool for 2 minutes and serve hot with chutney", time: "2 minutes", icon: "🍽️" }
+                ],
+                tips: [
+                    "Use the right rice-to-dal ratio (3:1) for perfect texture",
+                    "Grind urad dal first to get maximum fluffiness",
+                    "Fermentation is key - keep in a warm place",
+                    "Don't over-mix the batter after fermentation"
+                ]
+            },
+            dosa: {
+                name: "Crispy Dosa",
+                icon: "🥞",
+                image: "dosa_new.jpg",
+                steps: [
+                    { step: 1, instruction: "Soak rice and dals separately for 4-6 hours", time: "4-6 hours", icon: "🌾" },
+                    { step: 2, instruction: "Grind urad dal to smooth, fluffy batter", time: "15 minutes", icon: "⚡" },
+                    { step: 3, instruction: "Grind rice to slightly coarse consistency", time: "12 minutes", icon: "🌾" },
+                    { step: 4, instruction: "Mix batters, add salt and ferment for 8-12 hours", time: "8-12 hours", icon: "🕐" },
+                    { step: 5, instruction: "Heat non-stick pan and spread batter thinly", time: "2 minutes", icon: "🔥" },
+                    { step: 6, instruction: "Drizzle oil around edges and cook until golden", time: "3-4 minutes", icon: "🫒" },
+                    { step: 7, instruction: "Add filling if desired and fold", time: "1 minute", icon: "🥔" },
+                    { step: 8, instruction: "Serve hot with sambar and chutney", time: "1 minute", icon: "🍽️" }
+                ],
+                tips: [
+                    "Pan should be at medium heat for even cooking",
+                    "Spread batter from center to edges in circular motion",
+                    "Don't flip the dosa - cook only one side",
+                    "Clean pan with onion piece between dosas"
+                ]
+            },
+            biryani: {
+                name: "Hyderabadi Biryani",
+                icon: "🍛",
+                image: "biryani.jpg",
+                steps: [
+                    { step: 1, instruction: "Soak basmati rice for 30 minutes", time: "30 minutes", icon: "🌾" },
+                    { step: 2, instruction: "Marinate meat with yogurt, spices for 2 hours", time: "2 hours", icon: "🥩" },
+                    { step: 3, instruction: "Deep fry sliced onions until golden brown", time: "15 minutes", icon: "🧅" },
+                    { step: 4, instruction: "Cook marinated meat until 70% done", time: "45 minutes", icon: "🔥" },
+                    { step: 5, instruction: "Boil rice with whole spices until 70% cooked", time: "8 minutes", icon: "💧" },
+                    { step: 6, instruction: "Layer rice and meat alternately", time: "10 minutes", icon: "📚" },
+                    { step: 7, instruction: "Sprinkle fried onions, mint, saffron milk", time: "5 minutes", icon: "🌿" },
+                    { step: 8, instruction: "Cover and cook on dum for 45 minutes", time: "45 minutes", icon: "🕐" },
+                    { step: 9, instruction: "Rest for 10 minutes before serving", time: "10 minutes", icon: "⏰" }
+                ],
+                tips: [
+                    "Use aged basmati rice for best results",
+                    "Dum cooking is essential - seal the pot properly",
+                    "Don't skip the resting time after cooking",
+                    "Soak saffron in warm milk for rich color"
+                ]
+            },
+            sambar: {
+                name: "Traditional Sambar",
+                icon: "🍲",
+                image: "https://cdn.pixabay.com/photo/2017/12/10/14/47/piza-3010062_960_720.jpg",
+                steps: [
+                    { step: 1, instruction: "Wash and cook toor dal until soft", time: "20 minutes", icon: "🫘" },
+                    { step: 2, instruction: "Soak tamarind in water and extract juice", time: "15 minutes", icon: "🍋" },
+                    { step: 3, instruction: "Cut vegetables into medium pieces", time: "10 minutes", icon: "🥕" },
+                    { step: 4, instruction: "Boil vegetables in tamarind water", time: "15 minutes", icon: "💧" },
+                    { step: 5, instruction: "Add sambar powder and turmeric", time: "2 minutes", icon: "🌶️" },
+                    { step: 6, instruction: "Add cooked dal and simmer", time: "10 minutes", icon: "🔥" },
+                    { step: 7, instruction: "Prepare tempering with mustard seeds", time: "3 minutes", icon: "🌿" },
+                    { step: 8, instruction: "Add tempering and simmer for 5 minutes", time: "5 minutes", icon: "🍲" }
+                ],
+                tips: [
+                    "Cook dal until completely mushy for smooth texture",
+                    "Adjust tamarind quantity based on sourness preference",
+                    "Add vegetables in order of cooking time required",
+                    "Tempering should be done on medium heat"
+                ]
+            },
+            sweets: {
+                name: "Traditional Sweets",
+                icon: "🍯",
+                image: "https://cdn.pixabay.com/photo/2018/04/20/17/18/gulab-jamun-3337138_960_720.jpg",
+                steps: [
+                    { step: 1, instruction: "Crumble khoya and remove any lumps", time: "5 minutes", icon: "🥛" },
+                    { step: 2, instruction: "Heat ghee in heavy-bottomed pan", time: "2 minutes", icon: "🫒" },
+                    { step: 3, instruction: "Add khoya and cook on low heat", time: "15 minutes", icon: "🔥" },
+                    { step: 4, instruction: "Add sugar and mix well", time: "5 minutes", icon: "🍯" },
+                    { step: 5, instruction: "Cook until mixture thickens", time: "20 minutes", icon: "🥄" },
+                    { step: 6, instruction: "Add cardamom powder and nuts", time: "2 minutes", icon: "🥜" },
+                    { step: 7, instruction: "Cool and shape into desired forms", time: "30 minutes", icon: "👐" },
+                    { step: 8, instruction: "Garnish with silver foil and serve", time: "5 minutes", icon: "✨" }
+                ],
+                tips: [
+                    "Use fresh khoya for best taste and texture",
+                    "Cook on low heat to prevent burning",
+                    "Shape while mixture is still warm but not hot",
+                    "Store in airtight container for freshness"
+                ]
+            },
+            vada: {
+                name: "Crispy Vada",
+                icon: "🍩",
+                image: "vada..jfif",
+                steps: [
+                    { step: 1, instruction: "Soak urad dal for 3-4 hours", time: "3-4 hours", icon: "🫘" },
+                    { step: 2, instruction: "Grind dal to smooth, fluffy batter without water", time: "10 minutes", icon: "⚡" },
+                    { step: 3, instruction: "Add chopped chilies, ginger, curry leaves", time: "3 minutes", icon: "🌶️" },
+                    { step: 4, instruction: "Add salt and asafoetida, mix well", time: "2 minutes", icon: "🧂" },
+                    { step: 5, instruction: "Heat oil for deep frying", time: "5 minutes", icon: "🔥" },
+                    { step: 6, instruction: "Shape batter into donuts with wet hands", time: "5 minutes", icon: "👐" },
+                    { step: 7, instruction: "Deep fry until golden brown", time: "4-5 minutes", icon: "🫒" },
+                    { step: 8, instruction: "Drain and serve hot with chutney", time: "2 minutes", icon: "🍽️" }
+                ],
+                tips: [
+                    "Don't add water while grinding - use minimal if needed",
+                    "Batter should be fluffy and light",
+                    "Oil temperature should be medium-hot",
+                    "Wet hands prevent batter from sticking"
+                ]
+            },
+            rasam: {
+                name: "Tangy Rasam",
+                icon: "🍵",
+                image: "https://cdn.pixabay.com/photo/2017/09/16/19/21/salad-2756467_960_720.jpg",
+                steps: [
+                    { step: 1, instruction: "Cook toor dal until soft and mash", time: "15 minutes", icon: "🫘" },
+                    { step: 2, instruction: "Soak tamarind and extract thick juice", time: "10 minutes", icon: "🍋" },
+                    { step: 3, instruction: "Boil tomatoes until soft and mash", time: "8 minutes", icon: "🍅" },
+                    { step: 4, instruction: "Mix tamarind juice, tomatoes, rasam powder", time: "3 minutes", icon: "🥄" },
+                    { step: 5, instruction: "Add turmeric and bring to boil", time: "5 minutes", icon: "🔥" },
+                    { step: 6, instruction: "Add cooked dal and simmer", time: "8 minutes", icon: "💧" },
+                    { step: 7, instruction: "Prepare tempering with mustard, cumin", time: "3 minutes", icon: "🌿" },
+                    { step: 8, instruction: "Add tempering and coriander leaves", time: "2 minutes", icon: "🍽️" }
+                ],
+                tips: [
+                    "Don't boil rasam too long after adding dal",
+                    "Adjust tamarind quantity for desired sourness",
+                    "Fresh rasam powder gives better flavor",
+                    "Serve hot with rice"
+                ]
+            },
+            pulao: {
+                name: "Vegetable Pulao",
+                icon: "🍚",
+                image: "https://cdn.pixabay.com/photo/2016/11/08/11/15/rice-1807544_960_720.jpg",
+                steps: [
+                    { step: 1, instruction: "Wash and soak basmati rice for 30 minutes", time: "30 minutes", icon: "🌾" },
+                    { step: 2, instruction: "Heat ghee and add whole garam masala", time: "2 minutes", icon: "🫒" },
+                    { step: 3, instruction: "Add sliced onions and fry until golden", time: "8 minutes", icon: "🧅" },
+                    { step: 4, instruction: "Add ginger-garlic paste and sauté", time: "2 minutes", icon: "🧄" },
+                    { step: 5, instruction: "Add vegetables and cook for 3 minutes", time: "3 minutes", icon: "🥕" },
+                    { step: 6, instruction: "Add rice, spices and mix gently", time: "2 minutes", icon: "🌾" },
+                    { step: 7, instruction: "Add hot water and bring to boil", time: "5 minutes", icon: "💧" },
+                    { step: 8, instruction: "Cover and cook on low heat", time: "20 minutes", icon: "🔥" },
+                    { step: 9, instruction: "Rest for 5 minutes and garnish with mint", time: "5 minutes", icon: "🍽️" }
+                ],
+                tips: [
+                    "Use aged basmati rice for best results",
+                    "Water to rice ratio should be 2:1",
+                    "Don't stir too much after adding rice",
+                    "Let it rest before opening the lid"
+                ]
+            }
+        };
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadProcess() {
+            const dishName = getUrlParameter('dish');
+            const process = cookingProcesses[dishName];
+            
+            if (process) {
+                document.getElementById('processTitle').textContent = process.name;
+                document.getElementById('processIcon').textContent = process.icon;
+                document.getElementById('recipeImage').src = process.image;
+                
+                const stepsList = document.getElementById('stepsList');
+                stepsList.innerHTML = '';
+                
+                process.steps.forEach((step, index) => {
+                    const stepItem = document.createElement('div');
+                    stepItem.className = 'step-item';
+                    stepItem.innerHTML = `
+                        <div class="step-number">${step.step}</div>
+                        <div class="step-icon">${step.icon}</div>
+                        <div class="step-content">
+                            <div class="step-instruction">${step.instruction}</div>
+                            <div class="step-time">⏱️ ${step.time}</div>
+                        </div>
+                    `;
+                    
+                    // Add stagger animation
+                    stepItem.style.opacity = '0';
+                    stepItem.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        stepItem.style.transition = 'all 0.6s ease';
+                        stepItem.style.opacity = '1';
+                        stepItem.style.transform = 'translateY(0)';
+                    }, index * 150);
+                    
+                    stepsList.appendChild(stepItem);
+                });
+
+                // Load tips
+                const tipsList = document.getElementById('tipsList');
+                tipsList.innerHTML = '';
+                
+                process.tips.forEach((tip, index) => {
+                    const tipItem = document.createElement('div');
+                    tipItem.className = 'tip-item';
+                    tipItem.innerHTML = `
+                        <span class="tip-bullet">•</span>
+                        <span class="tip-text">${tip}</span>
+                    `;
+                    
+                    setTimeout(() => {
+                        tipItem.style.opacity = '0';
+                        tipItem.style.transform = 'translateX(-20px)';
+                        tipItem.style.transition = 'all 0.5s ease';
+                        setTimeout(() => {
+                            tipItem.style.opacity = '1';
+                            tipItem.style.transform = 'translateX(0)';
+                        }, 50);
+                    }, (process.steps.length * 150) + (index * 100));
+                    
+                    tipsList.appendChild(tipItem);
+                });
+            }
+        }
+
+        function goBackToIngredients() {
+            const dishName = getUrlParameter('dish');
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = `ingredients.html?dish=${dishName}`;
+            }, 300);
+        }
+
+        function goToComplete() {
+            const dishName = getUrlParameter('dish');
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = `complete.html?dish=${dishName}`;
+            }, 300);
+        }
+
+        function goToHome() {
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 300);
+        }
+
+        // Load process when page loads
+        document.addEventListener('DOMContentLoaded', loadProcess);
+    </script>
+</body>
+</html>

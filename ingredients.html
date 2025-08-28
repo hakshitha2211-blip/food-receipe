@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredients - అమ్మ చేతి వంట</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="dish-title" id="dishTitle">Ingredients</h1>
+        </header>
+        
+        <div class="ingredients-container">
+            <!-- Recipe Image Display -->
+            <div class="recipe-image-showcase">
+                <div class="recipe-image-frame">
+                    <img id="recipeImage" src="" alt="Recipe Image" class="recipe-display-image">
+                    <div class="image-glow"></div>
+                </div>
+            </div>
+            
+            <div class="ingredients-card">
+                <div class="ingredients-header">
+                    <div class="dish-icon" id="dishIcon">🍽️</div>
+                    <h2>Required Ingredients</h2>
+                </div>
+                <div class="ingredients-list" id="ingredientsList">
+                    <!-- Ingredients will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-button back-btn" onclick="goBackToMenu()">
+                <span class="btn-icon">←</span>
+                <span class="btn-text">Back</span>
+            </button>
+            
+            <button class="nav-button process-btn" onclick="goToProcess()">
+                <span class="btn-text">Click Here for Process</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="bg-pattern"></div>
+    <div class="floating-spices">
+        <div class="spice spice-1">🌶️</div>
+        <div class="spice spice-2">🧄</div>
+        <div class="spice spice-3">🌿</div>
+        <div class="spice spice-4">⭐</div>
+    </div>
+
+    <script>
+        // Recipe data with images
+        const recipes = {
+            idly: {
+                name: "Soft Idly",
+                icon: "🥟",
+                image: "https://cdn.pixabay.com/photo/2017/06/16/11/38/idli-2408133_960_720.jpg",
+                ingredients: [
+                    { item: "Idly Rice", quantity: "3 cups", category: "grain" },
+                    { item: "Urad Dal (Black Gram)", quantity: "1 cup", category: "lentil" },
+                    { item: "Fenugreek Seeds", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Salt", quantity: "To taste", category: "seasoning" },
+                    { item: "Water", quantity: "As needed", category: "liquid" }
+                ]
+            },
+            dosa: {
+                name: "Crispy Dosa",
+                icon: "🥞",
+                image: "dosa.jpg",
+                ingredients: [
+                    { item: "Rice", quantity: "4 cups", category: "grain" },
+                    { item: "Urad Dal", quantity: "1 cup", category: "lentil" },
+                    { item: "Chana Dal", quantity: "2 tbsp", category: "lentil" },
+                    { item: "Fenugreek Seeds", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Salt", quantity: "To taste", category: "seasoning" },
+                    { item: "Oil", quantity: "For cooking", category: "oil" }
+                ]
+            },
+            biryani: {
+                name: "Hyderabadi Biryani",
+                icon: "🍛",
+                image: "biryani.jpg",
+                ingredients: [
+                    { item: "Basmati Rice", quantity: "2 cups", category: "grain" },
+                    { item: "Mutton/Chicken", quantity: "500g", category: "protein" },
+                    { item: "Onions", quantity: "4 large", category: "vegetable" },
+                    { item: "Yogurt", quantity: "1 cup", category: "dairy" },
+                    { item: "Ginger-Garlic Paste", quantity: "2 tbsp", category: "paste" },
+                    { item: "Red Chili Powder", quantity: "1 tsp", category: "spice" },
+                    { item: "Turmeric Powder", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Garam Masala", quantity: "1 tsp", category: "spice" },
+                    { item: "Saffron", quantity: "A pinch", category: "spice" },
+                    { item: "Mint Leaves", quantity: "1/2 cup", category: "herb" },
+                    { item: "Coriander Leaves", quantity: "1/2 cup", category: "herb" }
+                ]
+            },
+            sambar: {
+                name: "Traditional Sambar",
+                icon: "🍲",
+                image: "https://cdn.pixabay.com/photo/2017/12/10/14/47/piza-3010062_960_720.jpg",
+                ingredients: [
+                    { item: "Toor Dal", quantity: "1 cup", category: "lentil" },
+                    { item: "Tamarind", quantity: "Lemon-sized ball", category: "souring" },
+                    { item: "Drumsticks", quantity: "4-5 pieces", category: "vegetable" },
+                    { item: "Okra", quantity: "10-12 pieces", category: "vegetable" },
+                    { item: "Tomatoes", quantity: "2 medium", category: "vegetable" },
+                    { item: "Onions", quantity: "1 medium", category: "vegetable" },
+                    { item: "Sambar Powder", quantity: "2 tbsp", category: "spice" },
+                    { item: "Turmeric Powder", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Mustard Seeds", quantity: "1 tsp", category: "spice" },
+                    { item: "Curry Leaves", quantity: "10-12", category: "herb" }
+                ]
+            },
+            sweets: {
+                name: "Traditional Sweets",
+                icon: "🍯",
+                image: "https://cdn.pixabay.com/photo/2018/04/20/17/18/gulab-jamun-3337138_960_720.jpg",
+                ingredients: [
+                    { item: "Khoya/Mawa", quantity: "2 cups", category: "dairy" },
+                    { item: "Sugar", quantity: "1 cup", category: "sweetener" },
+                    { item: "Cardamom Powder", quantity: "1 tsp", category: "spice" },
+                    { item: "Almonds", quantity: "1/4 cup", category: "nuts" },
+                    { item: "Pistachios", quantity: "1/4 cup", category: "nuts" },
+                    { item: "Ghee", quantity: "2 tbsp", category: "oil" },
+                    { item: "Rose Water", quantity: "1 tsp", category: "flavoring" },
+                    { item: "Silver Foil", quantity: "For decoration", category: "decoration" }
+                ]
+            },
+            vada: {
+                name: "Crispy Vada",
+                icon: "🍩",
+                image: "vada..jfif",
+                ingredients: [
+                    { item: "Urad Dal", quantity: "1 cup", category: "lentil" },
+                    { item: "Green Chilies", quantity: "2-3", category: "spice" },
+                    { item: "Ginger", quantity: "1 inch piece", category: "spice" },
+                    { item: "Curry Leaves", quantity: "8-10", category: "herb" },
+                    { item: "Asafoetida", quantity: "Pinch", category: "spice" },
+                    { item: "Salt", quantity: "To taste", category: "seasoning" },
+                    { item: "Oil", quantity: "For deep frying", category: "oil" }
+                ]
+            },
+            rasam: {
+                name: "Tangy Rasam",
+                icon: "🍵",
+                image: "https://cdn.pixabay.com/photo/2017/09/16/19/21/salad-2756467_960_720.jpg",
+                ingredients: [
+                    { item: "Toor Dal", quantity: "1/2 cup", category: "lentil" },
+                    { item: "Tomatoes", quantity: "3 medium", category: "vegetable" },
+                    { item: "Tamarind", quantity: "Gooseberry sized", category: "souring" },
+                    { item: "Rasam Powder", quantity: "2 tsp", category: "spice" },
+                    { item: "Turmeric Powder", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Mustard Seeds", quantity: "1 tsp", category: "spice" },
+                    { item: "Cumin Seeds", quantity: "1 tsp", category: "spice" },
+                    { item: "Curry Leaves", quantity: "10-12", category: "herb" },
+                    { item: "Coriander Leaves", quantity: "2 tbsp", category: "herb" },
+                    { item: "Ghee", quantity: "1 tbsp", category: "oil" }
+                ]
+            },
+            pulao: {
+                name: "Vegetable Pulao",
+                icon: "🍚",
+                image: "https://cdn.pixabay.com/photo/2016/11/08/11/15/rice-1807544_960_720.jpg",
+                ingredients: [
+                    { item: "Basmati Rice", quantity: "1.5 cups", category: "grain" },
+                    { item: "Mixed Vegetables", quantity: "1 cup", category: "vegetable" },
+                    { item: "Onions", quantity: "1 large", category: "vegetable" },
+                    { item: "Ginger-Garlic Paste", quantity: "1 tbsp", category: "paste" },
+                    { item: "Whole Garam Masala", quantity: "4-5 pieces", category: "spice" },
+                    { item: "Turmeric Powder", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Red Chili Powder", quantity: "1/2 tsp", category: "spice" },
+                    { item: "Mint Leaves", quantity: "1/4 cup", category: "herb" },
+                    { item: "Ghee", quantity: "3 tbsp", category: "oil" },
+                    { item: "Salt", quantity: "To taste", category: "seasoning" }
+                ]
+            }
+        };
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadIngredients() {
+            const dishName = getUrlParameter('dish');
+            const recipe = recipes[dishName];
+            
+            if (recipe) {
+                document.getElementById('dishTitle').textContent = recipe.name;
+                document.getElementById('dishIcon').textContent = recipe.icon;
+                document.getElementById('recipeImage').src = recipe.image;
+                
+                const ingredientsList = document.getElementById('ingredientsList');
+                ingredientsList.innerHTML = '';
+                
+                recipe.ingredients.forEach((ingredient, index) => {
+                    const ingredientItem = document.createElement('div');
+                    ingredientItem.className = 'ingredient-item';
+                    ingredientItem.innerHTML = `
+                        <div class="ingredient-icon">${getCategoryIcon(ingredient.category)}</div>
+                        <div class="ingredient-details">
+                            <span class="ingredient-name">${ingredient.item}</span>
+                            <span class="ingredient-quantity">${ingredient.quantity}</span>
+                        </div>
+                    `;
+                    
+                    // Add stagger animation
+                    ingredientItem.style.opacity = '0';
+                    ingredientItem.style.transform = 'translateX(-30px)';
+                    
+                    setTimeout(() => {
+                        ingredientItem.style.transition = 'all 0.5s ease';
+                        ingredientItem.style.opacity = '1';
+                        ingredientItem.style.transform = 'translateX(0)';
+                    }, index * 100);
+                    
+                    ingredientsList.appendChild(ingredientItem);
+                });
+            }
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                grain: '🌾',
+                lentil: '🫘',
+                spice: '🌶️',
+                seasoning: '🧂',
+                liquid: '💧',
+                oil: '🫒',
+                protein: '🥩',
+                vegetable: '🥕',
+                dairy: '🥛',
+                paste: '🧄',
+                herb: '🌿',
+                souring: '🍋',
+                sweetener: '🍯',
+                nuts: '🥜',
+                flavoring: '🌹',
+                decoration: '✨'
+            };
+            return icons[category] || '🍽️';
+        }
+
+        function goBackToMenu() {
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = 'menu.html';
+            }, 300);
+        }
+
+        function goToProcess() {
+            const dishName = getUrlParameter('dish');
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = `process.html?dish=${dishName}`;
+            }, 300);
+        }
+
+        // Load ingredients when page loads
+        document.addEventListener('DOMContentLoaded', loadIngredients);
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అమ్మ చేతి వంట - Amma Chethi Vanta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-pattern enhanced"></div>
+    <div class="particle-system">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+        <div class="particle particle-6"></div>
+        <div class="particle particle-7"></div>
+        <div class="particle particle-8"></div>
+    </div>
+    <div class="interactive-cursor" id="cursor"></div>
+    <div class="container">
+        <!-- Main Header Section -->
+        <div class="main-header">
+            <div class="header-container">
+                <h1 class="telugu-title">
+                    <span class="chef-icon">👩‍🍳</span>
+                    <span class="telugu-text">అమ్మ చేతి వంటలు</span>
+                </h1>
+                <p class="author-subtitle">By Akshi's</p>
+            </div>
+        </div>
+
+        <!-- Featured First Recipe Section -->
+        <section class="featured-recipe-section">
+            <div class="featured-container">
+                <h2 class="section-title">Today's Special</h2>
+                <div class="featured-recipe-card" onclick="selectDish('idly')">
+                    <div class="featured-recipe-image">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Soft Idly with Sambar and Chutney" loading="lazy">
+                        <div class="featured-overlay">
+                            <div class="featured-badge-large">Most Popular</div>
+                            <div class="featured-description">
+                                <h3>Soft & Fluffy Idly</h3>
+                                <p>Traditional steamed rice cakes served with aromatic sambar and coconut chutney. A perfect healthy breakfast that's loved by everyone!</p>
+                                <div class="featured-rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
+                                <button class="try-recipe-btn">Try This Recipe →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recipe Gallery Section -->
+        <section class="recipe-gallery">
+            <div class="gallery-container">
+                <h2 class="section-title">All Recipes</h2>
+                <div class="recipe-grid">
+                    <!-- Featured Recipes Row 1 -->
+                    <div class="recipe-card featured" onclick="selectDish('idly')" data-recipe="idly">
+                        <div class="recipe-image">
+                            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Soft Idly with Sambar and Chutney" loading="lazy">
+                            <div class="recipe-glow"></div>
+                            <div class="featured-badge">Popular</div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Soft Idly</h3>
+                            <p>Steamed rice cakes</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card featured" onclick="selectDish('biryani')" data-recipe="biryani">
+                        <div class="recipe-image">
+                            <img src="pulav.jfif" alt="Hyderabadi Biryani" loading="lazy">
+                            <div class="recipe-glow"></div>
+                            <div class="featured-badge">Special</div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Hyderabadi Biryani</h3>
+                            <p>Aromatic rice dish</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card featured" onclick="selectDish('dosa')" data-recipe="dosa">
+                        <div class="recipe-image">
+                            <img src="dosa..jfif" alt="Crispy Dosa with Chutneys" loading="lazy">
+                            <div class="recipe-glow"></div>
+                            <div class="featured-badge">Classic</div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Crispy Dosa</h3>
+                            <p>Golden rice crepe with chutneys</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Recipes Row 2 -->
+                    <div class="recipe-card" onclick="selectDish('sweets')" data-recipe="sweets">
+                        <div class="recipe-image">
+                            <img src="sweet..jfif" alt="Traditional Sweets" loading="lazy">
+                            <div class="recipe-glow"></div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Traditional Sweets</h3>
+                            <p>Homemade delicacies</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card" onclick="selectDish('sambar')" data-recipe="sambar">
+                        <div class="recipe-image">
+                            <img src="https://cdn.pixabay.com/photo/2017/12/10/14/47/piza-3010062_960_720.jpg" alt="Traditional Sambar" loading="lazy">
+                            <div class="recipe-glow"></div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Traditional Sambar</h3>
+                            <p>Lentil curry</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card" onclick="selectDish('vada')" data-recipe="vada">
+                        <div class="recipe-image">
+                            <img src="vada..jfif" alt="Crispy Vada with Chutneys" loading="lazy">
+                            <div class="recipe-glow"></div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Crispy Vada</h3>
+                            <p>Deep-fried lentil donuts with chutneys</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <!-- More Recipes Row 3 -->
+                    
+                    <div class="recipe-card" onclick="selectDish('rasam')" data-recipe="rasam">
+                        <div class="recipe-image">
+                            <img src="https://cdn.pixabay.com/photo/2017/09/16/19/21/salad-2756467_960_720.jpg" alt="Tangy Rasam" loading="lazy">
+                            <div class="recipe-glow"></div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Tangy Rasam</h3>
+                            <p>Spiced tomato soup</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card" onclick="selectDish('pulao')" data-recipe="pulao">
+                        <div class="recipe-image">
+                            <img src="pulav.jfif" alt="Vegetable Pulao" loading="lazy">
+                            <div class="recipe-glow"></div>
+                        </div>
+                        <div class="recipe-info">
+                            <h3>Vegetable Pulao</h3>
+                            <p>Fragrant rice with vegetables</p>
+                            <div class="recipe-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Button Section -->
+        <div class="menu-section">
+            <button class="menu-button" onclick="navigateToMenu()">
+                <span class="menu-icon">🍴</span>
+                <span class="menu-text">Explore Menu</span>
+                <div class="button-glow"></div>
+            </button>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow">↓</div>
+            <div class="scroll-text">Explore</div>
+        </div>
+    </div>
+
+    <!-- Floating Spices Background -->
+    <div class="floating-spices">
+        <div class="spice" style="top: 10%; left: 15%; animation-delay: 0s;">🌶️</div>
+        <div class="spice" style="top: 20%; left: 85%; animation-delay: 2s;">🧄</div>
+        <div class="spice" style="top: 40%; left: 10%; animation-delay: 4s;">🧅</div>
+        <div class="spice" style="top: 60%; left: 90%; animation-delay: 1s;">🌿</div>
+        <div class="spice" style="top: 80%; left: 20%; animation-delay: 3s;">🥥</div>
+        <div class="spice" style="top: 30%; left: 75%; animation-delay: 5s;">🌾</div>
+        <div class="spice spice-4">⭐</div>
+        <div class="spice spice-5">🍋</div>
+        <div class="spice spice-6">🥥</div>
+    </div>
+    
+    <!-- Interactive Elements -->
+    <div class="interactive-cursor"></div>
+    <div class="scroll-indicator">
+        <div class="scroll-arrow">↓</div>
+        <span class="scroll-text">Scroll to explore</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

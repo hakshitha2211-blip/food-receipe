@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Complete - అమ్మ చేతి వంట</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="completion-page">
+    <div class="container">
+        <!-- Celebration Header -->
+        <div class="celebration-header">
+            <div class="celebration-box">
+                <h1 class="celebration-title">🎉 Finally, Your Menu is Ready 🎉</h1>
+            </div>
+        </div>
+
+        <!-- Recipe Image Display -->
+        <div class="recipe-showcase">
+            <div class="recipe-image-container">
+                <div class="recipe-frame">
+                    <img id="recipeImage" src="" alt="Your Recipe" class="recipe-final-image">
+                    <div class="recipe-glow"></div>
+                </div>
+                <div class="recipe-name-display">
+                    <h2 id="recipeName">Delicious Recipe</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You Message -->
+        <div class="thank-you-section">
+            <div class="thank-you-box">
+                <h3 class="thank-you-message">🙏 Thank You for Using Akshi Food Recipes! 😊🍽️</h3>
+                <p class="thank-you-subtitle">Hope you enjoyed cooking with love! ❤️</p>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="completion-buttons">
+            <button class="nav-button home-btn" onclick="goToHome()">
+                <span class="btn-text">🏠 Back to Home</span>
+            </button>
+            
+            <button class="nav-button menu-btn" onclick="goToMenu()">
+                <span class="btn-text">🍽️ Try Another Recipe</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="bg-pattern completion-bg"></div>
+    
+    <!-- Floating Food Emojis -->
+    <div class="floating-celebration">
+        <div class="celebration-emoji emoji-1">😊</div>
+        <div class="celebration-emoji emoji-2">😋</div>
+        <div class="celebration-emoji emoji-3">🍲</div>
+        <div class="celebration-emoji emoji-4">🍛</div>
+        <div class="celebration-emoji emoji-5">🍩</div>
+        <div class="celebration-emoji emoji-6">🍔</div>
+        <div class="celebration-emoji emoji-7">🍕</div>
+        <div class="celebration-emoji emoji-8">🎉</div>
+        <div class="celebration-emoji emoji-9">❤️</div>
+        <div class="celebration-emoji emoji-10">⭐</div>
+        <div class="celebration-emoji emoji-11">🌟</div>
+        <div class="celebration-emoji emoji-12">💫</div>
+    </div>
+
+    <!-- Confetti Animation -->
+    <div class="confetti-container">
+        <div class="confetti confetti-1"></div>
+        <div class="confetti confetti-2"></div>
+        <div class="confetti confetti-3"></div>
+        <div class="confetti confetti-4"></div>
+        <div class="confetti confetti-5"></div>
+        <div class="confetti confetti-6"></div>
+        <div class="confetti confetti-7"></div>
+        <div class="confetti confetti-8"></div>
+    </div>
+
+    <script>
+        // Recipe images mapping
+        const recipeImages = {
+            idly: {
+                image: "https://cdn.pixabay.com/photo/2017/06/16/11/38/idli-2408133_960_720.jpg",
+                name: "Soft Idly"
+            },
+            dosa: {
+                image: "dosa.jpg",
+                name: "Crispy Dosa"
+            },
+            biryani: {
+                image: "biryani.jpg",
+                name: "Hyderabadi Biryani"
+            },
+            sambar: {
+                image: "https://cdn.pixabay.com/photo/2017/12/10/14/47/piza-3010062_960_720.jpg",
+                name: "Traditional Sambar"
+            },
+            sweets: {
+                image: "https://cdn.pixabay.com/photo/2018/04/20/17/18/gulab-jamun-3337138_960_720.jpg",
+                name: "Traditional Sweets"
+            },
+            vada: {
+                image: "vada..jfif",
+                name: "Crispy Vada"
+            },
+            rasam: {
+                image: "https://cdn.pixabay.com/photo/2017/09/16/19/21/salad-2756467_960_720.jpg",
+                name: "Tangy Rasam"
+            },
+            pulao: {
+                image: "https://cdn.pixabay.com/photo/2016/11/08/11/15/rice-1807544_960_720.jpg",
+                name: "Vegetable Pulao"
+            }
+        };
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadRecipeDisplay() {
+            const dishName = getUrlParameter('dish');
+            const recipe = recipeImages[dishName];
+            
+            if (recipe) {
+                document.getElementById('recipeImage').src = recipe.image;
+                document.getElementById('recipeName').textContent = recipe.name;
+            } else {
+                // Default fallback
+                document.getElementById('recipeImage').src = "dosa.jpg";
+                document.getElementById('recipeName').textContent = "Delicious Recipe";
+            }
+        }
+
+        function goToHome() {
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 300);
+        }
+
+        function goToMenu() {
+            document.body.style.opacity = '0.8';
+            setTimeout(() => {
+                window.location.href = 'menu.html';
+            }, 300);
+        }
+
+        // Load recipe display when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecipeDisplay();
+            
+            // Add entrance animations
+            setTimeout(() => {
+                document.querySelector('.celebration-header').style.transform = 'translateY(0)';
+                document.querySelector('.celebration-header').style.opacity = '1';
+            }, 300);
+            
+            setTimeout(() => {
+                document.querySelector('.recipe-showcase').style.transform = 'scale(1)';
+                document.querySelector('.recipe-showcase').style.opacity = '1';
+            }, 600);
+            
+            setTimeout(() => {
+                document.querySelector('.thank-you-section').style.transform = 'translateY(0)';
+                document.querySelector('.thank-you-section').style.opacity = '1';
+            }, 900);
+            
+            setTimeout(() => {
+                document.querySelector('.completion-buttons').style.transform = 'translateY(0)';
+                document.querySelector('.completion-buttons').style.opacity = '1';
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
